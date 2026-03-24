@@ -1,8 +1,11 @@
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 // DOM Elements
-const shiftInput = document.getElementById('shift');
 const shiftValueDisplay = document.getElementById('shift-value');
+const outerRing = document.getElementById('outer-ring');
+const innerRing = document.getElementById('inner-ring');
+const btnSpinLeft = document.getElementById('btn-spin-left');
+const btnSpinRight = document.getElementById('btn-spin-right');
 const originalLettersContainer = document.getElementById('original-letters');
 const shiftedTapeContainer = document.getElementById('shifted-tape');
 const inputText = document.getElementById('input-text');
@@ -15,10 +18,39 @@ const btnCloseModal = document.getElementById('btn-close-modal');
 
 // State
 let isEncrypting = true;
-let currentShift = parseInt(shiftInput.value);
+let currentShift = 3;
+let visualShift = currentShift; // used for continuous rotation in roulette
 
 // Initialize Visualizer
+function drawRingLetters(ring, radius, isInner) {
+    const chars = alphabet.split('');
+    const angleStep = 360 / 26;
+    
+    chars.forEach((char, index) => {
+        const letterDiv = document.createElement('div');
+        letterDiv.className = 'ring-letter';
+        letterDiv.textContent = char;
+        
+        // Let's place letters clockwise starting from the top.
+        // -90 degrees so index 0 (A) is at 12 o'clock.
+        const angle = index * angleStep;
+        const radians = (angle - 90) * (Math.PI / 180);
+        
+        const x = Math.cos(radians) * radius;
+        const y = Math.sin(radians) * radius;
+        
+        // Move to the position but keep text upright.
+        letterDiv.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`;
+        
+        ring.appendChild(letterDiv);
+    });
+}
+
 function initVisualizer() {
+    // Roulette rings
+    drawRingLetters(outerRing, 105, false);
+    drawRingLetters(innerRing, 65, true);
+
     // Top row (A-Z)
     alphabet.split('').forEach(char => {
         const box = document.createElement('div');
@@ -59,6 +91,10 @@ function updateTapePosition() {
     
     const translateXPx = -(currentShift * totalStep);
     shiftedTapeContainer.style.transform = `translateX(${translateXPx}px)`;
+
+    // Update inner ring rotation (rotate negatively to align shift letter with A)
+    const angleStep = 360 / 26;
+    innerRing.style.transform = `translate(-50%, -50%) rotate(${-visualShift * angleStep}deg)`;
 
     processText(); // re-evaluate text when shift changes
     highlightLetters();
@@ -128,11 +164,21 @@ function highlightLetters() {
 
 
 // Event Listeners
-shiftInput.addEventListener('input', (e) => {
-    currentShift = parseInt(e.target.value);
+function updateShift(delta) {
+    visualShift += delta;
+    
+    // Convert continuous visualShift back to logical 1..25 bounds safely
+    currentShift = visualShift % 26;
+    if (currentShift <= 0) currentShift += 26;
+    if (currentShift === 26) currentShift = 26;
+    
+    // For visual representation of the cipher key '26' does the exact same thing as '0', but keeping it positive is better for display.
     shiftValueDisplay.textContent = currentShift;
     updateTapePosition();
-});
+}
+
+btnSpinLeft.addEventListener('click', () => updateShift(-1));
+btnSpinRight.addEventListener('click', () => updateShift(1));
 
 inputText.addEventListener('input', () => {
     processText();

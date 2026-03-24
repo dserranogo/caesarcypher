@@ -24,9 +24,19 @@
         </header>
 
         <section class="controls">
-            <div class="slider-group">
-                <label for="shift">Desplazamiento (Clave secreta): <span id="shift-value" class="badge">3</span></label>
-                <input type="range" id="shift" min="1" max="25" value="3" class="slider">
+            <div class="roulette-group">
+                <div class="roulette-header">
+                    <label>Clave secreta (Desplazamiento): <span id="shift-value" class="badge">3</span></label>
+                </div>
+                <div class="roulette-wheel">
+                    <div class="ring outer-ring" id="outer-ring"></div>
+                    <div class="ring inner-ring" id="inner-ring"></div>
+                    <div class="roulette-pointer">▼</div>
+                </div>
+                <div class="roulette-actions">
+                    <button id="btn-spin-left" class="spin-btn" aria-label="Disminuir clave">◀</button>
+                    <button id="btn-spin-right" class="spin-btn" aria-label="Aumentar clave">▶</button>
+                </div>
             </div>
         </section>
 

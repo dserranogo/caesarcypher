@@ -9,6 +9,9 @@ const inputText = document.getElementById('input-text');
 const outputText = document.getElementById('output-text');
 const btnEncrypt = document.getElementById('btn-encrypt');
 const btnDecrypt = document.getElementById('btn-decrypt');
+const modalOverlay = document.getElementById('info-modal');
+const btnInfo = document.getElementById('btn-info');
+const btnCloseModal = document.getElementById('btn-close-modal');
 
 // State
 let isEncrypting = true;
@@ -150,6 +153,22 @@ btnDecrypt.addEventListener('click', () => {
     btnEncrypt.classList.remove('active');
     processText();
     highlightLetters();
+});
+
+// Modal Listeners
+btnInfo.addEventListener('click', () => {
+    modalOverlay.classList.remove('hidden');
+});
+
+btnCloseModal.addEventListener('click', () => {
+    modalOverlay.classList.add('hidden');
+});
+
+modalOverlay.addEventListener('click', (e) => {
+    // Close modal if user clicks outside the modal content
+    if (e.target === modalOverlay) {
+        modalOverlay.classList.add('hidden');
+    }
 });
 
 // Init

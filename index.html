@@ -16,7 +16,10 @@
 
     <main class="glass-panel">
         <header>
-            <h1><span class="highlight">Cifrado César</span> 🏛️</h1>
+            <div class="title-container">
+                <h1><span class="highlight">Cifrado César</span> 🏛️</h1>
+                <button id="btn-info" class="icon-btn" title="¿Cómo funciona?" aria-label="Información">?</button>
+            </div>
             <p>Descubre el código secreto del Imperio Romano. Gira la rueda y oculta tus mensajes.</p>
         </header>
 
@@ -68,6 +71,28 @@
                 </div>
             </div>
         </section>
+
+        <!-- Modal de Información -->
+        <div id="info-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <button id="btn-close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+                <h2>¿Cómo funciona el Cifrado César? 📜</h2>
+                <div class="modal-body">
+                    <p>El cifrado César es una técnica secreta muy antigua. Cuenta la historia que <strong>Julio César</strong> la usaba para enviar mensajes ocultos a sus generales.</p>
+                    <h3>El Secreto: La Rotación 🔄</h3>
+                    <p>Consiste en intercambiar o "desplazar" cada letra de tu mensaje por otra letra que se encuentra un número fijo de posiciones más adelante en el alfabeto.</p>
+                    <div class="modal-example">
+                        <p>Por ejemplo, si elegimos un <strong>desplazamiento de 3</strong> posiciones:</p>
+                        <ul>
+                            <li>La <strong>A</strong> ➔ <strong>D</strong></li>
+                            <li>La <strong>B</strong> ➔ <strong>E</strong></li>
+                            <li>La <strong>C</strong> ➔ <strong>F</strong></li>
+                        </ul>
+                    </div>
+                    <p>¡Y así sucesivamente! Si llegas a la <strong>Z</strong>, la rueda vuelve a empezar por la <strong>A</strong>.</p><p>Para <strong>descifrar</strong> un mensaje, tus aliados solo tienen que conocer cuántas posiciones desplazaste (tu clave) y girar la rueda en la dirección opuesta.</p>
+                </div>
+            </div>
+        </div>
     </main>
 
     <script src="script.js"></script>

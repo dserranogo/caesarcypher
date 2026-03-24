@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cifrado César - Nivel ESO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="glass-panel">
+        <header>
+            <h1><span class="highlight">Cifrado César</span> 🏛️</h1>
+            <p>Descubre el código secreto del Imperio Romano. Gira la rueda y oculta tus mensajes.</p>
+        </header>
+
+        <section class="controls">
+            <div class="slider-group">
+                <label for="shift">Desplazamiento (Clave secreta): <span id="shift-value" class="badge">3</span></label>
+                <input type="range" id="shift" min="1" max="25" value="3" class="slider">
+            </div>
+        </section>
+
+        <section class="visualizer-container">
+            <div class="visualizer-wrapper">
+                <div class="alphabet-row">
+                    <div class="row-label">Normal</div>
+                    <div class="letters-container" id="original-letters">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+                
+                <div class="alphabet-row">
+                    <div class="row-label">Cifrado</div>
+                    <div class="tape-viewport">
+                        <div class="letters-tape" id="shifted-tape">
+                            <!-- Generado por JS -->
+                        </div>
+                    </div>
+                </div>
+                <div class="pointer-wrapper">
+                    <div class="pointer">⬆️ Asignación</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sandbox">
+            <div class="mode-selector">
+                <button id="btn-encrypt" class="mode-btn active">Cifrar 🔒</button>
+                <button id="btn-decrypt" class="mode-btn">Descifrar 🔓</button>
+            </div>
+
+            <div class="io-panels">
+                <div class="panel">
+                    <label for="input-text">Tu Mensaje:</label>
+                    <textarea id="input-text" placeholder="Escribe aquí tu mensaje secreto..."></textarea>
+                </div>
+                
+                <div class="panel">
+                    <label>Resultado:</label>
+                    <div id="output-text" class="output-box"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
